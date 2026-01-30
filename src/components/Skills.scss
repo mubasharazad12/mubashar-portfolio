@@ -1,0 +1,130 @@
+@use '../styles/variables' as *;
+
+.skills {
+    margin-bottom: $spacing-16;
+    scroll-margin-top: $spacing-16;
+
+    @include respond-to(md) {
+        margin-bottom: $spacing-24;
+    }
+
+    @include respond-to(lg) {
+        margin-bottom: 9rem;
+        scroll-margin-top: $spacing-24;
+    }
+
+    &__header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 0 (-$spacing-6) $spacing-8;
+        width: 100vw;
+        background-color: rgba($color-primary, 0.75);
+        padding: $spacing-5 $spacing-6;
+        backdrop-filter: blur(8px);
+
+        @include respond-to(md) {
+            margin: 0 (-$spacing-12) $spacing-8;
+            padding: $spacing-5 $spacing-12;
+        }
+
+        @include respond-to(lg) {
+            position: relative;
+            top: auto;
+            margin: 0 auto $spacing-8;
+            width: 100%;
+            padding: 0;
+            opacity: 1;
+        }
+    }
+
+    &__title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: $color-slate-200;
+    }
+
+    &__grid {
+        display: grid;
+        gap: $spacing-10;
+    }
+
+    &__category {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-4;
+    }
+
+    &__category-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: $color-accent;
+    }
+
+    &__cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: $spacing-3;
+
+        @include respond-to(sm) {
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: $spacing-4;
+        }
+
+        @include respond-to(md) {
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        }
+    }
+
+    &__card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: $spacing-2;
+        padding: $spacing-4 $spacing-3;
+        background-color: rgba($color-slate-800, 0.6);
+        border: 1px solid rgba($color-slate-700, 0.5);
+        border-radius: $radius-lg;
+        cursor: pointer;
+        @include transition;
+
+        &:hover {
+            background-color: rgba($color-slate-700, 0.8);
+            border-color: rgba($color-accent, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 20px rgba($color-accent, 0.15);
+
+            .skills__icon {
+                color: $color-accent;
+                filter: drop-shadow(0 0 8px rgba($color-accent, 0.6));
+            }
+        }
+    }
+
+    &__icon {
+        font-size: 2rem;
+        color: $color-slate-300;
+        @include transition;
+
+        @include respond-to(sm) {
+            font-size: 2.25rem;
+        }
+    }
+
+    &__name {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: $color-slate-400;
+        text-align: center;
+        line-height: 1.3;
+
+        @include respond-to(sm) {
+            font-size: 0.8125rem;
+        }
+    }
+}

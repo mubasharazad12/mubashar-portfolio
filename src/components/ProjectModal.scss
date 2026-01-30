@@ -1,0 +1,219 @@
+@use '../styles/variables' as *;
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 0 $spacing-4;
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 42rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: $color-slate-800;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid $color-slate-700;
+
+    &__close {
+        position: absolute;
+        right: $spacing-4;
+        top: $spacing-4;
+        z-index: 10;
+        border-radius: $radius-full;
+        background-color: rgba($color-slate-900, 0.5);
+        padding: $spacing-2;
+        color: $color-slate-400;
+        backdrop-filter: blur(8px);
+        border: none;
+        cursor: pointer;
+        @include transition(color);
+
+        &:hover {
+            color: $color-white;
+        }
+    }
+
+    // Carousel & Media
+    &__media-wrapper {
+        position: relative;
+        width: 100%;
+        background-color: $color-slate-900;
+        overflow: hidden;
+    }
+
+    &__carousel {
+        position: relative;
+        width: 100%;
+        height: 16rem;
+
+        @include respond-to(md) {
+            height: 22rem;
+        }
+    }
+
+    &__image-container {
+        width: 100%;
+        height: 100%;
+    }
+
+    &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    &__nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.4);
+        border: none;
+        color: white;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 20;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        &--prev {
+            left: $spacing-4;
+        }
+
+        &--next {
+            right: $spacing-4;
+        }
+    }
+
+    &__dots {
+        position: absolute;
+        bottom: $spacing-4;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: $spacing-2;
+        z-index: 20;
+    }
+
+    &__dot {
+        width: 8px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &--active {
+            background: $color-accent;
+            transform: scale(1.2);
+            box-shadow: 0 0 8px rgba($color-accent, 0.5);
+        }
+    }
+
+    // Fallback Placeholder
+    &__image-placeholder {
+        height: 16rem;
+        width: 100%;
+        background: linear-gradient(to bottom right, $color-slate-700, $color-slate-900);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @include respond-to(md) {
+            height: 22rem;
+        }
+    }
+
+    &__emoji {
+        font-size: 3rem;
+    }
+
+    &__content {
+        padding: $spacing-6;
+
+        @include respond-to(md) {
+            padding: $spacing-8;
+        }
+    }
+
+    &__title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $color-slate-100;
+    }
+
+    &__description {
+        margin-top: $spacing-2;
+        color: $color-slate-400;
+    }
+
+    &__section {
+        margin-top: $spacing-6;
+    }
+
+    &__section-title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: $color-slate-300;
+    }
+
+    &__tech-list {
+        margin-top: $spacing-2;
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-2;
+        list-style: none;
+    }
+
+    &__tech-tag {
+        border-radius: $radius-full;
+        background-color: rgba($color-accent, 0.1);
+        padding: $spacing-1 $spacing-3;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: $color-accent;
+    }
+
+    &__link-section {
+        margin-top: $spacing-8;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-2;
+        border-radius: $radius-lg;
+        background-color: $color-slate-700;
+        padding: $spacing-2 $spacing-4;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $color-white;
+        @include transition(background-color);
+
+        &:hover {
+            background-color: $color-slate-600;
+        }
+    }
+}

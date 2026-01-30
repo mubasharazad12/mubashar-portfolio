@@ -1,0 +1,225 @@
+@use '../styles/variables' as *;
+
+.projects {
+    margin-bottom: $spacing-16;
+    scroll-margin-top: $spacing-16;
+
+    @include respond-to(md) {
+        margin-bottom: $spacing-24;
+    }
+
+    @include respond-to(lg) {
+        margin-bottom: 9rem;
+        scroll-margin-top: $spacing-24;
+    }
+
+    &__header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 0 (-$spacing-6) $spacing-4;
+        width: 100vw;
+        background-color: rgba($color-primary, 0.75);
+        padding: $spacing-5 $spacing-6;
+        backdrop-filter: blur(8px);
+
+        @include respond-to(md) {
+            margin: 0 (-$spacing-12) $spacing-4;
+            padding: $spacing-5 $spacing-12;
+        }
+
+        @include respond-to(lg) {
+            position: relative;
+            top: auto;
+            margin: 0 auto $spacing-4;
+            width: 100%;
+            padding: 0;
+            opacity: 1;
+        }
+    }
+
+    &__title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: $color-slate-200;
+    }
+
+    &__list {
+        list-style: none;
+    }
+
+    &__item {
+        margin-bottom: $spacing-12;
+    }
+
+    &__card {
+        position: relative;
+        display: grid;
+        gap: $spacing-4;
+        padding-bottom: $spacing-1;
+        cursor: pointer;
+        @include transition;
+
+        @include respond-to(sm) {
+            grid-template-columns: repeat(8, 1fr);
+            gap: $spacing-8;
+        }
+
+        @include respond-to(md) {
+            gap: $spacing-4;
+        }
+
+        &:hover {
+            .projects__bg {
+                background-color: rgba($color-slate-800, 0.5);
+                box-shadow: inset 0 1px 0 0 rgba(148, 163, 184, 0.1);
+            }
+        }
+    }
+
+    &__bg {
+        position: absolute;
+        inset: -$spacing-4;
+        z-index: 0;
+        display: none;
+        border-radius: $radius-md;
+        @include transition;
+
+        @include respond-to(lg) {
+            inset: -$spacing-6;
+            display: block;
+        }
+    }
+
+    &__content {
+        z-index: 10;
+        order: 2;
+
+        @include respond-to(sm) {
+            grid-column: span 6;
+        }
+    }
+
+    &__project-title {
+        display: inline-flex;
+        align-items: baseline;
+        font-weight: 500;
+        line-height: 1.3;
+        color: $color-slate-200;
+        font-size: 1rem;
+        @include transition(color);
+
+        &:hover,
+        &:focus-visible {
+            color: $color-accent;
+        }
+    }
+
+    &__description {
+        margin-top: $spacing-2;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: $color-slate-400;
+    }
+
+    &__tech-list {
+        margin-top: $spacing-2;
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+    }
+
+    &__tech-item {
+        margin-right: $spacing-2;
+        margin-top: $spacing-2;
+    }
+
+    &__tech-tag {
+        display: flex;
+        align-items: center;
+        border-radius: $radius-full;
+        background-color: rgba($color-accent, 0.1);
+        padding: $spacing-1 $spacing-3;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.4;
+        color: $color-accent;
+    }
+
+    &__thumbnail {
+        z-index: 10;
+        margin-top: $spacing-2;
+        order: 1;
+
+        @include respond-to(sm) {
+            grid-column: span 2;
+            margin-top: $spacing-1;
+        }
+    }
+
+    &__thumbnail-box {
+        border-radius: $radius-md;
+        border: 2px solid rgba($color-slate-200, 0.1);
+        background-color: $color-slate-800;
+        padding: $spacing-4;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 16/9;
+        @include transition(border-color);
+
+        .projects__card:hover & {
+            border-color: rgba($color-slate-200, 0.3);
+        }
+    }
+
+    &__thumbnail-icon {
+        font-size: 4rem;
+        color: $color-accent;
+        filter: drop-shadow(0 0 10px rgba($color-accent, 0.3));
+        transition: transform 0.3s ease, filter 0.3s ease;
+
+        .projects__card:hover & {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px rgba($color-accent, 0.5));
+        }
+    }
+
+    &__archive-link {
+        margin-top: $spacing-12;
+    }
+
+    &__archive-btn {
+        display: inline-flex;
+        align-items: center;
+        font-weight: 600;
+        line-height: 1.3;
+        color: $color-slate-200;
+
+        &:hover {
+            .projects__archive-text {
+                border-color: $color-accent;
+            }
+
+            .projects__archive-icon {
+                transform: translateX(0.5rem);
+            }
+        }
+    }
+
+    &__archive-text {
+        border-bottom: 1px solid transparent;
+        padding-bottom: 1px;
+        @include transition(border-color);
+    }
+
+    &__archive-icon {
+        margin-left: $spacing-1;
+        width: 1rem;
+        height: 1rem;
+        @include transition(transform);
+    }
+}

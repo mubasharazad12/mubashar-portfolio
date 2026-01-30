@@ -1,0 +1,60 @@
+@use '../styles/variables' as *;
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    width: 100%;
+    padding: $spacing-4 $spacing-6;
+    background-color: black;
+
+    @include respond-to(md) {
+        padding: $spacing-4 $spacing-12;
+    }
+
+    @include respond-to(lg) {
+        padding: $spacing-4 $spacing-24;
+    }
+
+    &__container {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        color: $color-slate-200;
+        font-weight: 500;
+        font-size: 1.125rem;
+    }
+
+    &__accent {
+        color: $color-accent;
+    }
+
+    &__links {
+        display: none;
+        align-items: center;
+        gap: $spacing-8;
+        list-style: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $color-slate-300;
+
+        @include respond-to(md) {
+            display: flex;
+        }
+    }
+
+    &__link {
+        @include transition(color);
+
+        &:hover {
+            color: $color-white;
+        }
+    }
+}
