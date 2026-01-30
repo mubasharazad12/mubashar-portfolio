@@ -5,7 +5,7 @@ import ProjectArchive from './components/ProjectArchive';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/mubashar-portfolio">
       <Routes>
         <Route path="/" element={<Layout />} />
         <Route path="/archive" element={<ProjectArchive />} />
